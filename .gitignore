@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ / sandbox IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.intellijPlatform/
+
+# 本地工具链（不入库）
+.tools/
+
+# OS / misc
+.DS_Store
+*.log
+local.properties

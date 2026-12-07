@@ -1,0 +1,44 @@
+<idea-plugin>
+    <id>com.github.springhotreload</id>
+    <name>Spring Hot Reload</name>
+    <vendor>springhotreload</vendor>
+
+    <description><![CDATA[
+    面向 Spring 项目的热编译 / 热部署插件。<br/>
+    <ul>
+        <li>增量编译改动模块，自动收集本次编译产出的 .class 文件（含内部类 / 匿名类 / Lambda）</li>
+        <li>通过 JDI HotSwap 将新字节码动态重定义到正在 Debug 运行的 Spring 应用，无需重启</li>
+        <li>识别 @Component/@Service/@Repository/@Controller/@Configuration 等 Spring 组件并给出提示</li>
+        <li>结构性变更（加方法/字段等）HotSwap 不支持时，自动走 Spring DevTools 触发文件或 Actuator restart 兜底</li>
+        <li>支持保存文件后自动热编译（可在设置中开关）</li>
+    </ul>
+    使用前提：Spring 应用需以 <b>Debug 模式</b>启动（本地 Debug 或 Remote JVM Debug 均可）。
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+    <depends>com.intellij.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.github.springhotreload.settings.HotReloadSettings"/>
+        <projectService serviceImplementation="com.github.springhotreload.core.HotReloadService"/>
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.github.springhotreload.settings.HotReloadConfigurable"
+                id="com.github.springhotreload.settings"
+                displayName="Spring Hot Reload"/>
+        <notificationGroup id="Spring Hot Reload" displayType="BALLOON"/>
+        <postStartupActivity implementation="com.github.springhotreload.listener.HotReloadStartupActivity"/>
+    </extensions>
+
+    <actions>
+        <action id="SpringHotReload.HotReloadAction"
+                class="com.github.springhotreload.action.SpringHotReloadAction"
+                text="Spring 热编译 (Hot Reload)"
+                description="增量编译并将改动的类热替换到正在 Debug 运行的 Spring 应用">
+            <add-to-group group-id="RunMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift F9"/>
+        </action>
+    </actions>
+</idea-plugin>
