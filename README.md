@@ -270,4 +270,4 @@ cd spring-hot-reload
 
 ## License
 
-暂未指定开源许可证；如需在生产或团队内使用，请先与仓库维护者确认。
+[MIT](LICENSE) © 2026 JasonMao (Maowj98) — 可自由使用、修改、分发，包括商用，只需保留版权声明。
