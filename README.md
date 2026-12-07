@@ -42,7 +42,12 @@ IDEA 自带的 *Reload Changed Classes* 只做类重定义，不关心 Spring �
 Settings → Plugins → ⚙️ → Install Plugin from Disk…
 ```
 
-选择从 [Releases](../../releases) 下载的 `spring-hot-reload-1.0.0.zip`，或自己构建（见第九节）。重启 IDEA。
+获取插件包，二选一：
+
+- **直接下载**：[`dist/spring-hot-reload-1.0.0.zip`](dist/spring-hot-reload-1.0.0.zip)（仓库内已附带构建好的安装包）
+- **自行构建**：`./gradlew buildPlugin`，产物在 `build/distributions/`（见第九节）
+
+然后重启 IDEA。
 
 > 兼容版本：`sinceBuild = 241`，`untilBuild = 253.*`，即 IDEA 2024.1 ~ 2025.3（Community / Ultimate 均可）。
 
